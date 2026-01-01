@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kachutali High School</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f9fc;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header and Navigation */
+        header {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .school-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .school-name span {
+            color: #fbbf24;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            padding: 5px 0;
+        }
+        
+        nav ul li a:hover {
+            color: #fbbf24;
+            border-bottom: 2px solid #fbbf24;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: flex;
+            margin: 40px 0;
+            gap: 30px;
+        }
+        
+        .headmaster-section {
+            flex: 2;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .headmaster-title {
+            color: #1e3a8a;
+            border-bottom: 2px solid #fbbf24;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .headmaster-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .headmaster-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #f0f4f8;
+            margin-right: 25px;
+        }
+        
+        .headmaster-name {
+            font-size: 1.5rem;
+            color: #1e3a8a;
+            margin-bottom: 5px;
+        }
+        
+        .headmaster-quote {
+            font-style: italic;
+            background-color: #f0f7ff;
+            padding: 20px;
+            border-left: 4px solid #1e3a8a;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .quote-author {
+            text-align: right;
+            margin-top: 10px;
+            font-weight: 600;
+            color: #1e3a8a;
+        }
+        
+        /* Links Section */
+        .links-section {
+            flex: 1;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            color: #1e3a8a;
+            border-bottom: 2px solid #fbbf24;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+        
+        .link-box {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .link-box:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .link-title {
+            font-size: 1.3rem;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .link-title i {
+            margin-right: 10px;
+            color: #f59e0b;
+        }
+        
+        .link-description {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .link-button {
+            display: inline-block;
+            background-color: #1e3a8a;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        .link-button:hover {
+            background-color: #1e40af;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #1e293b;
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .developer-info {
+            flex: 2;
+        }
+        
+        .developer-name {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #fbbf24;
+        }
+        
+        .contact-info {
+            display: flex;
+            gap: 30px;
+            flex: 1;
+            justify-content: flex-end;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-item i {
+            margin-right: 10px;
+            color: #fbbf24;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .contact-info {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px 10px;
+            }
+            
+            .headmaster-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .headmaster-img {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .school-name {
+                font-size: 1.5rem;
+            }
+            
+            nav ul li {
+                margin: 0 5px 10px;
+            }
+            
+            nav ul li a {
+                font-size: 1rem;
+            }
+            
+            .headmaster-section, .links-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1 class="school-name">KACHUTALI <span>HIGH SCHOOL</span></h1>
+                
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#"><i class="fas fa-info-circle"></i> About</a></li>
+                        <li><a href="#"><i class="fas fa-users"></i> Administration</a></li>
+                        <li><a href="#"><i class="fas fa-bullhorn"></i> Notice</a></li>
+                        <li><a href="#"><i class="fas fa-address-book"></i> Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <!-- Headmaster Section -->
+            <section class="headmaster-section">
+                <h2 class="headmaster-title">HEADMASTER DESK: BINOD PEGU</h2>
+                
+                <div class="headmaster-info">
+                    <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Binod Pegu" class="headmaster-img">
+                    <div>
+                        <h3 class="headmaster-name">Mr. Binod Pegu</h3>
+                        <p>Headmaster, Kachutali High School</p>
+                        <p>Experience: 15+ years in Education</p>
+                        <p>Qualification: M.A., B.Ed.</p>
+                    </div>
+                </div>
+                
+                <div class="headmaster-quote">
+                    "Education is the most powerful weapon which you can use to change the world."
+                    <div class="quote-author">- Nelson Mandela</div>
+                </div>
+                
+                <p>Welcome to Kachutali High School, a premier educational institution committed to providing quality education and holistic development to our students. Our mission is to nurture young minds, foster critical thinking, and prepare students for the challenges of the modern world.</p>
+                <p>Under the able leadership of our Headmaster, Mr. Binod Pegu, we have consistently achieved academic excellence while also focusing on character building and extracurricular development.</p>
+                <p>We believe in creating a learning environment that is inclusive, innovative, and inspiring for all students.</p>
+            </section>
+            
+            <!-- Educational Links Section -->
+            <section class="links-section">
+                <h2 class="section-title">Educational Links</h2>
+                
+                <div class="link-box">
+                    <h3 class="link-title"><i class="fas fa-user-graduate"></i> Admission</h3>
+                    <p class="link-description">Apply for admission to Kachutali High School through our online portal. Fill out the form and our admission team will contact you shortly.</p>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfJKNSpyl9Qn9atBT7gvIgGWGUAleoEbBwLkAaWxHLCOL_pQw/viewform?usp=dialog" target="_blank" class="link-button">Apply Now</a>
+                </div>
+                
+                <div class="link-box">
+                    <h3 class="link-title"><i class="fas fa-book-open"></i> Study Material</h3>
+                    <p class="link-description">Access comprehensive study materials, video lectures, and resources for SEBA and SCERT related education on our YouTube channel.</p>
+                    <a href="https://www.youtube.com/@seba-scertrelatededucation3432" target="_blank" class="link-button">Visit Channel</a>
+                </div>
+                
+                <div class="link-box">
+                    <h3 class="link-title"><i class="fas fa-calendar-alt"></i> Academic Calendar</h3>
+                    <p class="link-description">View and download the current academic year schedule, exam dates, holiday list, and important events.</p>
+                    <a href="#" class="link-button">View Calendar</a>
+                </div>
+                
+                <div class="link-box">
+                    <h3 class="link-title"><i class="fas fa-newspaper"></i> Latest Notices</h3>
+                    <p class="link-description">Stay updated with the latest school announcements, exam notifications, and important circulars.</p>
+                    <a href="#" class="link-button">View Notices</a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="developer-info">
+                    <p class="developer-name">Website Design and Development by: Binod Pegu</p>
+                    <p>Kachutali High School is committed to providing quality education and fostering an environment of growth and learning for all students.</p>
+                </div>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <p>Phone No:</p>
+                            <p>9864897982</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <p>Email:</p>
+                            <p>worlduno01@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle functionality
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            const nav = document.querySelector('nav ul');
+            nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+        });
+        
+        // Responsive menu adjustment on window resize
+        window.addEventListener('resize', function() {
+            const nav = document.querySelector('nav ul');
+            if (window.innerWidth > 768) {
+                nav.style.display = 'flex';
+            } else {
+                nav.style.display = 'none';
+            }
+        });
+        
+        // Initialize nav for mobile
+        if (window.innerWidth <= 768) {
+            document.querySelector('nav ul').style.display = 'none';
+        }
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId && targetId !== '#') {
+                    document.querySelector(targetId).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
